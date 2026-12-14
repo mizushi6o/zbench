@@ -1,0 +1,9 @@
+# scripts/mock_server.py 用（配線の確認だけに使う）
+[endpoint]
+name = "mock"
+base_url = "http://127.0.0.1:8099/v1"
+model = "mock"
+timeout_s = 30
+
+[meta]
+note = "動作確認用の偽サーバー"

@@ -1,0 +1,20 @@
+# クラウド（Azure OpenAI / Microsoft Foundry の v1 API）用の設定例。
+# APIキーはファイルに書かず、環境変数 AZURE_OPENAI_API_KEY に設定しておく。
+
+[endpoint]
+name = "cloud-azure-REPLACE"
+base_url = "https://YOUR-RESOURCE-NAME.openai.azure.com/openai/v1"
+model = "YOUR-DEPLOYMENT-NAME"           # デプロイ名
+api_key_env = "AZURE_OPENAI_API_KEY"
+auth_header = "api-key"
+timeout_s = 300
+
+[endpoint.params]
+max_tokens = 4096                         # モデルによっては max_completion_tokens を使う
+
+[meta]
+provider = "Azure OpenAI (Foundry) v1 API"
+price_input_per_1m = 0.0                  # 計測日の単価を記入（費用計算に使う）
+price_output_per_1m = 0.0
+price_currency = "USD"
+measured_on = ""

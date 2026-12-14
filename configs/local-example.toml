@@ -1,0 +1,28 @@
+# ローカル（llama-server）用の設定例。構成ごとにコピーして name と meta を書き換える。
+# 例: 計測に使った configs/qwen38-27b-ud-q4kxl.toml / configs/inkling2-mini-ud-q4kxl.toml
+
+[endpoint]
+name = "my-model-q4"                     # ログの構成名。構成ごとに必ず変える
+base_url = "http://127.0.0.1:8080/v1"
+model = "my-model"                       # llama-server では任意の文字列でよい
+timeout_s = 900
+# api_key_env = "LLAMA_API_KEY"          # llama-server を --api-key 付きで起動した場合のみ
+
+[endpoint.params]
+max_tokens = 4096
+# サンプリングはモデルカードの推奨値を記入する（全構成で何を使ったかが再現情報になる）
+# temperature =
+# top_p =
+# top_k =
+# seed =
+
+[meta]
+# ここに書いた内容はすべてログの各行に残る。計測前に埋める
+host = "EVO-X2"
+memory = "96GB unified / GPU 48GB"
+engine = "llama.cpp llama-server"
+engine_build = ""                        # 例: b1234（llama-server --version）
+model_file = ""                          # 例: Qwen3.8-27B-UD-Q4_K_XL.gguf
+quant = "UD-Q4_K_XL"
+ctx = 32768
+server_args = ""                         # 起動オプションをそのまま貼る

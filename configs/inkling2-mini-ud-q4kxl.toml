@@ -1,0 +1,23 @@
+# Inkling-2-Mini-UD-Q4_K_XL.gguf を llama-server で動かす構成。サンプリングはモデルカードの推奨値（思考モード）
+[endpoint]
+name = "inkling2-mini-ud-q4kxl"
+base_url = "http://127.0.0.1:8080/v1"
+model = "inkling-2-mini"
+timeout_s = 900
+
+[endpoint.params]
+max_tokens = 8192
+temperature = 1.0
+top_p = 1.0
+top_k = 0
+min_p = 0.0
+
+[meta]
+host = "EVO-X2"
+memory = "96GB unified / GPU 48GB"
+engine = "llama.cpp llama-server"
+engine_build = "build 13159 (fad91a8ee), Vulkan backend, winget ggml.llamacpp"
+model_file = "Inkling-2-Mini-UD-Q4_K_XL.gguf"
+quant = "UD-Q4_K_XL"
+ctx = 32768
+server_args = "-c 32768 -ngl 99 --jinja --host 127.0.0.1 --port 8080 -np 1"

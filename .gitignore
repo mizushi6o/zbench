@@ -1,0 +1,21 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# モデルファイル（数十GBになるため含めない。README の手順で各自ダウンロードする）
+models/
+*.gguf
+
+# 計測結果と不合格時の作業フォルダ（計測ごとに生成される）
+logs/
+failed/
+*.bak.jsonl
+
+# 秘密情報
+.env
+.env.*
