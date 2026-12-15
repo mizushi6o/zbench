@@ -54,7 +54,7 @@ L1（ツール1回で終わる単発タスク）は用意していません。�
 
 ## セットアップ（Windows / PowerShell）
 
-uv が未導入なら先に入れます（https://docs.astral.sh/uv/）。
+uv が未導入なら先に入れます（<https://docs.astral.sh/uv/>）。
 
 ```powershell
 cd zbench
